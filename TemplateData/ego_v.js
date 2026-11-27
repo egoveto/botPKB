@@ -76,9 +76,6 @@ function initSDK() {
     if(sdk!=null){
       player = sdk.player;
       console.log("PlayerInit+");
-      sdk.getPlayer().then(_player => {
-        player = _player;
-        console.log("PlayerInit+");
         LoaderSaveData();
         LoadName().then(res => {
           userNamee = res;
@@ -92,10 +89,7 @@ function initSDK() {
         }).catch(err => {
           console.log(err);
         });
-      }).catch(err => {
-        console.log("PlayerInit-");
-        LoaderSaveData();
-      });
+      
     }
     else{
       console.log("PlayerInit-");
