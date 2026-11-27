@@ -244,8 +244,35 @@ function initSDK() {
       return;
     }
     MyGameInstance.SendMessage('YandexSDK','NumZero');
+    const arr3 = new Array(8);
     for (let i = 0; i < payments.length; i++) {
-      MyGameInstance.SendMessage('YandexSDK','SetPriceTxt', payments[i].formattedPrice);
+      if(payments[i].id == "startnabor"){
+        arr3[0]=payments[i].formattedPrice;
+      }
+      if(payments[i].id == "noads"){
+        arr3[1]=payments[i].formattedPrice;
+      }
+      if(payments[i].id == "gold200"){
+        arr3[2]=payments[i].formattedPrice;
+      }
+      if(payments[i].id == "gold500"){
+        arr3[3]=payments[i].formattedPrice;
+      }
+      if(payments[i].id == "gold1000"){
+        arr3[4]=payments[i].formattedPrice;
+      }
+      if(payments[i].id == "gold2000"){
+        arr3[5]=payments[i].formattedPrice;
+      }
+      if(payments[i].id == "gold5000"){
+        arr3[6]=payments[i].formattedPrice;
+      }
+      if(payments[i].id == "gold10000"){
+        arr3[7]=payments[i].formattedPrice;
+      }
+    }
+    for (let i = 0; i < arr3.length; i++) {
+      MyGameInstance.SendMessage('YandexSDK','SetPriceTxt', arr3[i]);
     }    
   }
 
@@ -413,14 +440,14 @@ function initSDK() {
   }
 
   async function showRewardedAdSafely() {
-  const canShowAd = await sdk.ads.fullscreen.canShow();
+  const canShowAd = await sdk.ads.rewarded.canShow();
 
   if (!canShowAd) {
     return false;
   }
 
   pauseGame();
-  const result = await sdk.ads.fullscreen.show();
+  const result = await sdk.ads.rewarded.show();
   resumeGame();
 
   if (!result.rendered) {
@@ -428,7 +455,9 @@ function initSDK() {
     return false;
   }
 
-  return true;
+  if (result.reward) {
+    return true;
+  }
 }
 
   function ShowRewardedAd(idd) {
