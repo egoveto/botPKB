@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="keywords" content="танки симулятор, войнушки, танки игры пушки без интернета, артиллерия без интернета, артиллерия война, артиллерия град, артиллерия игра, артиллерия танки, artillery, artillery games, artillery simulator games, artillery battle, artillery vs tanks, artillery tank game"/>
+    <link rel="stylesheet" href="TemplateData/styler.css">
+<!-- Pikabu Games SDK -->
+<script src="https://games.pikabu.ru/sdk/sdk.js"></script>
+<script src="TemplateData/ego_v.js"></script>
+  </head>
+
+  <body>
+    <div id="unity-container">
+      <div id="unity-loading-pan">
+        <div id="unity-loading-bar">
+          <div id="unity-logo"></div>
+          <p id="loadProggress">0%</p>
+          <div id="unity-progress-bar-empty">
+            <div id="unity-progress-bar-full"></div>
+          </div>
+        </div>
+      </div>
+      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
+    </div>
+    <script>
+      window.addEventListener('unhandledrejection', e => {
+  const msg = String((e.reason && e.reason.message) || e.reason);
+  if (/pointer lock/i.test(msg)) { 
+    console.warn('[Pointer lock] событие сработало');
+    e.preventDefault();           
+    e.stopImmediatePropagation(); 
+  }
+}, true);
+      window.addEventListener("load", function () {
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.register("ServiceWorker.js");
+        }
+      });
+      let textLoad = document.querySelector('#loadProggress');
+      var loading0 = 0;
+      var loadFlo = 0;
+      var upgraf = true;
+      var container = document.querySelector("#unity-container");
+      var canvas = document.querySelector("#unity-canvas");
+      var loadingBar = document.querySelector("#unity-loading-pan");
+      var progressBarFull = document.querySelector("#unity-progress-bar-full");
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/BattleOfTanks.loader.js";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/BattleOfTanks.data.gz",
+        frameworkUrl: buildUrl + "/BattleOfTanks.framework.js.gz",
+        codeUrl: buildUrl + "/BattleOfTanks.wasm.gz",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "ego_v",
+        productName: "BattleOfTanks",
+        productVersion: "2.4.4",
+      };
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      config.matchWebGLToCanvasSize = false;
+      // Mobile device style: fill the whole browser client area with the game canvas:
+      var meta = document.createElement('meta');
+      meta.name = 'viewport';
+      meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+      Resizerr();
+    }
+      loadingBar.style.display = "block";
+      var script = document.createElement("script");
+      initSDK();
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          loadFlo = 220 * progress;
+          if(loadFlo>99.99){
+            loadFlo=99.99;
+          }
+          progressBarFull.style.width = loadFlo + "%";
+          textLoad.textContent = (loadFlo).toFixed(2) + "%";
+        }).then((unityInstance) => {
+          MyGameInstance = unityInstance;
+        }).catch((message) => {
+          alert(message);
+        });
+      };
+      document.body.appendChild(script);
+    window.onresize = Resizerr;
+    </script>
+    <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+  (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+  })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114714763', 'ym');
+
+  ym(114714763, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+  let timerId = setInterval(() => ym(114714763,'reachGoal','timer30'), 30000);
+    console.log("METRIKA%");
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114714763" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+  </body>
+</html>
