@@ -462,27 +462,27 @@ function initSDK() {
         }
         const purchase = result.purchase;
         if(idd == "gold200"){
-          addGold(200).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+          addGold(200).then(() => sdk.store.consumePurchase(purchase.purchaseId));
           ym(114714763,'reachGoal','buygold200');
         }
         if(idd == "gold500"){
-          addGold(500).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+          addGold(500).then(() => sdk.store.consumePurchase(purchase.purchaseId));
           ym(114714763,'reachGoal','buygold500');
         }
         if(idd == "gold1000"){
-          addGold(1000).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+          addGold(1000).then(() => sdk.store.consumePurchase(purchase.purchaseId));
           ym(114714763,'reachGoal','buygold1000');
         }
         if(idd == "gold2000"){
-          addGold(2000).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+          addGold(2000).then(() => sdk.store.consumePurchase(purchase.purchaseId));
           ym(114714763,'reachGoal','buygold2000');
         }
         if(idd == "gold5000"){
-          addGold(5000).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+          addGold(5000).then(() => sdk.store.consumePurchase(purchase.purchaseId));
           ym(114714763,'reachGoal','buygold5000');
         }
         if(idd == "gold10000"){
-          addGold(10000).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+          addGold(10000).then(() => sdk.store.consumePurchase(purchase.purchaseId));
           ym(114714763,'reachGoal','buygold10000');
           console.log("Buyyy10000");
         }
@@ -560,27 +560,27 @@ function initSDK() {
 
   function consumePurchase(purchase) {
     if(purchase.productId === 'gold200'){
-      addGold(200).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+      addGold(200).then(() => sdk.store.consumePurchase(purchase.purchaseId));
       ym(114714763,'reachGoal','buygold200');
     }
     if(purchase.productId === 'gold500'){
-      addGold(500).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+      addGold(500).then(() => sdk.store.consumePurchase(purchase.purchaseId));
       ym(114714763,'reachGoal','buygold500');
     }
     if(purchase.productId === 'gold1000'){
-      addGold(1000).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+      addGold(1000).then(() => sdk.store.consumePurchase(purchase.purchaseId));
       ym(114714763,'reachGoal','buygold1000');
     }
     if(purchase.productId === 'gold2000'){
-      addGold(2000).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+      addGold(2000).then(() => sdk.store.consumePurchase(purchase.purchaseId));
       ym(114714763,'reachGoal','buygold2000');
     }
     if(purchase.productId === 'gold5000'){
-      addGold(5000).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+      addGold(5000).then(() => sdk.store.consumePurchase(purchase.purchaseId));
       ym(114714763,'reachGoal','buygold5000');
     }
     if(purchase.productId === 'gold10000'){
-      addGold(10000).then(() => sdk.store.consumePurchase(purchase.purchaseId););
+      addGold(10000).then(() => sdk.store.consumePurchase(purchase.purchaseId));
       ym(114714763,'reachGoal','buygold10000');
       console.log("consumePurchase");
     }
