@@ -630,6 +630,9 @@ function initSDK() {
 }
 
 function UpGraficka() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    deviceWH = w/h;
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
       upgraf=true;
     canvas.width = 1920;
@@ -637,7 +640,9 @@ function UpGraficka() {
     }
   }
   function DownGraficka() {
-    deviceWH = devWidtt/dewHigh;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    deviceWH = w/h;
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
       upgraf=false;
       if(canvas.width>=960){
@@ -645,13 +650,15 @@ function UpGraficka() {
         canvas.height = 960/deviceWH;
       }
       if(canvas.width<960){
-        canvas.width = devWidtt;
+        canvas.width = w;
         canvas.height = canvas.width/deviceWH;
       }
     }
   }
   function Resizerr() {
-    deviceWH = devWidtt/dewHigh;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    deviceWH = w/h;
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
       applyMobileLandscapeCheck();
       if(upgraf){
