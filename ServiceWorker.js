@@ -1,4 +1,4 @@
-const cacheName = "ego_v-BattleOfTanks-2.4.4.3";
+const cacheName = "ego_v-BattleOfTanks-2.4.4.4";
 const contentToCache = [
     "TemplateData/ego_v.js",
     "TemplateData/styler.css",

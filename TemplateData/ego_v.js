@@ -41,23 +41,28 @@ function initSDK() {
 
   function resumeGame(){
     if(MyGameInstance==null){
-      stopGame=false;
-      setTimeout(resumeGame,50);
+      if(stopGame){
+        setTimeout(resumeGame,50);
+      }
       return;
     }
+    if(stopGame){
     MyGameInstance.SendMessage('YandexSDK','OnSnd');
     stopGame=false;
+    }
   }
 
   function pauseGame(){
     if(MyGameInstance==null){
-      if(stopGame){
+      if(!stopGame){
         setTimeout(pauseGame,50);
       }
       return;
     }
-    MyGameInstance.SendMessage('YandexSDK','OffSnd');
-    stopGame=true;
+    if(!stopGame){
+      MyGameInstance.SendMessage('YandexSDK','OffSnd');
+      stopGame=true;
+    }
   }
 
   function GameReady(){
@@ -629,77 +634,60 @@ function initSDK() {
     }
 }
 
-function UpGraficka() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    deviceWH = w/h;
+function Resizerr() {
+  LandscapeCheck();
+    deviceWH = window.innerWidth/window.innerHeight;
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-      upgraf=true;
-    canvas.width = 1920;
-    canvas.height = canvas.width/deviceWH;
-    }
-  }
-  function DownGraficka() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    deviceWH = w/h;
-    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-      upgraf=false;
       if(canvas.width>=960){
-        canvas.width = 960
+        canvas.width = 960;
         canvas.height = 960/deviceWH;
       }
       if(canvas.width<960){
-        canvas.width = w;
+        canvas.width = window.innerWidth;
         canvas.height = canvas.width/deviceWH;
       }
     }
   }
-  function Resizerr() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    deviceWH = w/h;
-    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-      applyMobileLandscapeCheck();
-      if(upgraf){
-        UpGraficka();
-      }
-      else{
-        DownGraficka();
-      }
-    }
-  }
 
-  function isLandscape() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    return w > h;
-  }
+  function isMobile() {
+  return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+}
 
-  function applyMobileLandscapeCheck() {
-    if (!isLandscape()) {
-      showStub();
-    } else {
-      removeStub();
-    }
+function isLandscape() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  return w > h;
+}
+
+function LandscapeCheck() {
+  if (isMobile() && !isLandscape()) {
+    showStub();
+  } else {
+    removeStub();
   }
-  function showStub() {
-    if(MyGameInstance==null){
-      setTimeout(showStub,50);
-      return;
-    }
-    if(!isLandscape()){
-      pauseGame();
-      MyGameInstance.SendMessage('YandexSDK','RotatePanOn');
-    }
+}
+
+function showStub() {
+  let stub = document.querySelector('[data-stub="true"]');
+  if (!stub) {
+    stub = document.createElement('div');
+    stub.setAttribute('data-stub', 'true');
+    stub.style.cssText = `
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: #000; color: #fff; display: flex;
+      flex-direction: column; align-items: center;
+      justify-content: center; text-align: center;
+      z-index: 9999;
+    `;
+    stub.innerHTML = `
+      <h3>Поверните устройство</h3>
+      <p>Игра доступна только в альбомной ориентации.</p>
+    `;
+    document.body.appendChild(stub);
   }
-  function removeStub() {
-    if(MyGameInstance==null){
-      setTimeout(removeStub,50);
-      return;
-    }
-    if(isLandscape()){
-      resumeGame();
-      MyGameInstance.SendMessage('YandexSDK','RotatePanOff');
-    }
-  }
+}
+
+function removeStub() {
+  const stub = document.querySelector('[data-stub="true"]');
+  if (stub) stub.remove();
+}
