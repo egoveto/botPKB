@@ -18,7 +18,7 @@ var avatarUrl;
 var stopGame=true;
 var gameLoaded=false;
 const autorized = () => {
-  initPlayer();
+  //initPlayer();
 };
 
 
@@ -359,28 +359,29 @@ function initSDK() {
     if(initBool){
       console.log("GET DATA");
       GetData().then(_date =>{
-      if(_date.numbSave!=null && storage != null){
-        if(_date.numbSave>=storage.numbSave){
-          const myJSON = JSON.stringify(_date);
-          saveData = myJSON;
-          console.log("Load SDK DATA !null");
-        }
-        if(_date.numbSave<storage.numbSave){
+        if(_date  === undefined || _date  === null || _date  === ''){
           const myJSON = JSON.stringify(storage);
           saveData = myJSON;
-          console.log("Load LockalStorage DATA>SDK");
+          console.log("Load NEWUSER data sdk is EMPTY");
         }
-      }
-      
-      if(_date.numbSave==null && storage != null){
-        const myJSON = JSON.stringify(storage);
-        saveData = myJSON;
-        console.log("Load LockalStorage DATA sdk is null");
-      }
+        else{
+          if(_date.numbSave!=null && storage != null){
+            if(_date.numbSave>=storage.numbSave){
+            const myJSON = JSON.stringify(_date);
+            saveData = myJSON;
+            console.log("Load SDK player DATA");
+            }
+            if(_date.numbSave<storage.numbSave){
+            const myJSON = JSON.stringify(storage);
+            saveData = myJSON;
+            console.log("Load LockalStorage player data. LockalStorage data is newer than SDK");
+            }
+          }
+        }
       gameLoaded=true;
       Load();
       }).catch(err => {
-      console.log(err+" Load LockalStorage DATA sdk is err");
+      console.log(err+" Load LockalStorage empty DATA sdk is err. Cloud saves are disabled!");
       const myJSON = JSON.stringify(storage);
       saveData = myJSON;
       Load();
@@ -389,13 +390,13 @@ function initSDK() {
     if(initBool!=null && !initBool) {
       const myJSON = JSON.stringify(storage);
       saveData = myJSON;
-      console.log("Load LockalStorage DATA SDK init = false" + myJSON);
+      console.log("Load LockalStorage DATA SDK init = false. Cloud saves are disabled!" + myJSON);
       Load();
     }
     if(initBool==null){
       const myJSON = JSON.stringify(storage);
       saveData = myJSON;
-      console.log("Load LockalStorage InitBool = false" + myJSON);
+      console.log("Load LockalStorage InitBool = false. Cloud saves are disabled!" + myJSON);
       Load();
     }
   }
