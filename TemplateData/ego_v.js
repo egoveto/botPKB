@@ -653,6 +653,7 @@ function UpGraficka() {
   function Resizerr() {
     deviceWH = devWidtt/dewHigh;
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      applyMobileLandscapeCheck();
       if(upgraf){
         UpGraficka();
       }
