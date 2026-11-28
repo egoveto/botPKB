@@ -16,6 +16,7 @@ var gameShop = null;
 var userNamee;
 var avatarUrl;
 var stopGame=true;
+var gameLoaded=false;
 const autorized = () => {
   initPlayer();
 };
@@ -298,9 +299,26 @@ function initSDK() {
     var myobj = JSON.parse(dataString);
     const myJSON = JSON.stringify(myobj);
     localStorage.setItem('user', myJSON);
-    if(initBool){
+    if(initBool && gameLoaded){
       sdk.storage.set('progress',myobj);
+      SaveCheck().then(result => {
+        if (result.success) {
+           console.log('Прогресс сохранён');
+         } else {
+          console.log('Не удалось сохранить прогресс в облако:', result.reason);
+          console.log('Прогресс сохранён локально');
+        }
+      }).catch(err => {
+        console.log('Ошибка: ', err);
+      });
     }
+  }
+  async function SaveCheck() {
+    if(sdk!=null){
+      const result = await sdk.storage.flush();
+      return result;
+    }
+    
   }
   function GetUnity() {
     if(MyGameInstance==null){
@@ -359,6 +377,7 @@ function initSDK() {
         saveData = myJSON;
         console.log("Load LockalStorage DATA sdk is null");
       }
+      gameLoaded=true;
       Load();
       }).catch(err => {
       console.log(err+" Load LockalStorage DATA sdk is err");
@@ -536,7 +555,7 @@ function initSDK() {
         MyGameInstance.SendMessage('InApp','CheckStartNabor');
         ym(114714763,'reachGoal','startnabor');
       }).catch(err => {
-      })
+      });
     }
   }
 
@@ -551,7 +570,7 @@ function initSDK() {
         MyGameInstance.SendMessage('InApp','CheckNoAds');
         ym(114714763,'reachGoal','noads');
       }).catch(err => {
-      })
+      });
     }
   }
 
@@ -578,7 +597,7 @@ function initSDK() {
       }
     }).catch(err => {
       MyGameInstance.SendMessage('InApp','InAppIsNotInitialized');
-    })
+    });
   }
 
   function consumePurchase(purchase) {
@@ -609,16 +628,69 @@ function initSDK() {
     }
 }
 
-  function Resizerr() {
-    deviceWH = window.innerWidth/window.innerHeight;
+function UpGraficka() {
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      upgraf=true;
+    canvas.width = 1920;
+    canvas.height = canvas.width/deviceWH;
+    }
+  }
+  function DownGraficka() {
+    deviceWH = devWidtt/dewHigh;
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      upgraf=false;
       if(canvas.width>=960){
-        canvas.width = 960;
+        canvas.width = 960
         canvas.height = 960/deviceWH;
       }
       if(canvas.width<960){
-        canvas.width = window.innerWidth;
+        canvas.width = devWidtt;
         canvas.height = canvas.width/deviceWH;
       }
+    }
+  }
+  function Resizerr() {
+    deviceWH = devWidtt/dewHigh;
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      if(upgraf){
+        UpGraficka();
+      }
+      else{
+        DownGraficka();
+      }
+    }
+  }
+
+  function isLandscape() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    return w > h;
+  }
+
+  function applyMobileLandscapeCheck() {
+    if (!isLandscape()) {
+      showStub();
+    } else {
+      removeStub();
+    }
+  }
+  function showStub() {
+    if(MyGameInstance==null){
+      setTimeout(showStub,50);
+      return;
+    }
+    if(!isLandscape()){
+      pauseGame();
+      MyGameInstance.SendMessage('YandexSDK','RotatePanOn');
+    }
+  }
+  function removeStub() {
+    if(MyGameInstance==null){
+      setTimeout(removeStub,50);
+      return;
+    }
+    if(isLandscape()){
+      resumeGame();
+      MyGameInstance.SendMessage('YandexSDK','RotatePanOff');
     }
   }

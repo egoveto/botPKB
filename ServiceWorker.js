@@ -1,4 +1,4 @@
-const cacheName = "ego_v-BattleOfTanks-2.4.4.2";
+const cacheName = "ego_v-BattleOfTanks-2.4.4.3";
 const contentToCache = [
     "TemplateData/ego_v.js",
     "TemplateData/styler.css",
@@ -18,7 +18,7 @@ const contentToCache = [
     "StreamingAssets/aa/WebGL/rank4_assets_all_69fbb4a41c965cfbe123ff267b712917.bundle",
     "StreamingAssets/aa/WebGL/rank5_assets_all_e71e56e8c4f9a25d1a69d7f9a556d542.bundle",
     "StreamingAssets/aa/WebGL/rank6_2_assets_all_ccfcd5ed63013ff8f9215aed5ba1e531.bundle",
-    "StreamingAssets/aa/WebGL/rank6_assets_all_a0e38665cdbc9ffab7f3d25f53d19f3c.bundle",
+    "StreamingAssets/aa/WebGL/rank6_assets_all_d46809455f2594ad0362ca2bebb81781.bundle",
     "StreamingAssets/aa/WebGL/starttanks_assets_all_7bec3e3da58f25dcad5807487937df7e.bundle"
 ];
 
