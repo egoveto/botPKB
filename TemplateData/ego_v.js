@@ -17,8 +17,9 @@ var userNamee;
 var avatarUrl;
 var stopGame=true;
 var gameLoaded=false;
+var adIsShowing = false;
 const autorized = () => {
-  //initPlayer();
+  initPlayer();
 };
 
 
@@ -30,7 +31,6 @@ function initSDK() {
                   initBool = true;
                   initPlayer();
                   initPayments();
-                  sdk.once('userAuthorized', autorized);
       }).catch(err => {
         initPlayer();
         initPayments();
@@ -206,6 +206,7 @@ function initSDK() {
       if (result === false) {
         MyGameInstance.SendMessage('YandexSDK','LoginBoolFalse');
         console.log("Auth-");
+        sdk.once('userAuthorized', autorized);
       }
       else if (result === 'err') {
         MyGameInstance.SendMessage('YandexSDK','LoginBoolErr');
@@ -370,7 +371,7 @@ function initSDK() {
           console.log("Load NEWUSER data sdk is EMPTY");
         }
         else{
-          if(_date.numbSave!=null && storage != null){
+          if(_date.numbSave!=null){
             if(_date.numbSave>=storage.numbSave){
             const myJSON = JSON.stringify(_date);
             saveData = myJSON;
@@ -439,8 +440,10 @@ function initSDK() {
     return false;
   }
   pauseGame();
+  adIsShowing = true;
   await sdk.ads.fullscreen.show();
   resumeGame();
+  adIsShowing = false;
   return true;
 }
 
@@ -472,8 +475,10 @@ function initSDK() {
   }
 
   pauseGame();
+  adIsShowing = true;
   const result = await sdk.ads.rewarded.show();
   resumeGame();
+  adIsShowing = false;
 
   if (!result.rendered) {
     console.warn('Реклама не показана:', result.reason);
@@ -634,6 +639,23 @@ function initSDK() {
     }
 }
 
+function CheckRwdLoad(){
+  if(MyGameInstance==null || sdk==null){
+      setTimeout(CheckRwdLoad,50);
+      return;
+    }
+    CanShowRwd();
+}
+
+async function CanShowRwd() {
+  const canShowAd = await sdk.ads.rewarded.canShow();
+
+  if (!canShowAd) {
+    return false;
+  }
+  MyGameInstance.SendMessage('YandexSDK','RwdIsLoaded');
+}
+
 function Resizerr() {
   LandscapeCheck();
     deviceWH = window.innerWidth/window.innerHeight;
@@ -685,9 +707,13 @@ function showStub() {
     `;
     document.body.appendChild(stub);
   }
+  pauseGame();
 }
 
 function removeStub() {
   const stub = document.querySelector('[data-stub="true"]');
   if (stub) stub.remove();
+  if(!adIsShowing){
+    resumeGame();
+  }
 }
